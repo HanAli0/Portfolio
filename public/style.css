@@ -22,6 +22,8 @@
   --leaf: oklch(33% 0.07 160);
   --scrim: oklch(12% 0.02 275 / 0.82);
   --scrim-0: oklch(12% 0.02 275 / 0);
+  --glass: oklch(14% 0.02 275 / 0.72);
+  --glass-edge: oklch(97% 0.008 235 / 0.16);
   --lift: oklch(25% 0.05 120 / 0.28);
   --font: "Reddit Sans", ui-sans-serif, system-ui, sans-serif;
   /* the five projects' own lettering, cut down to the letters of each name */
@@ -33,6 +35,7 @@
   --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: 7rem;
   --edge: max(clamp(1.25rem, 5vw, 5rem), calc((100vw - 90rem) / 2));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -61,6 +64,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .acts { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
 .btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 var(--s3); border-radius: 0.5rem; background: var(--snow); color: var(--deep); font-weight: 700; text-decoration: none; transition: transform 160ms var(--ease), background-color 160ms var(--ease); }
 .btn:active { transform: scale(0.97); }
+:is(.txt, .top a, .bar a, .pick a, .resume tbody a) { transition: transform 100ms var(--ease-out), opacity 100ms var(--ease-out), text-decoration-color 160ms var(--ease); }
+:is(.txt, .top a, .bar a, .pick a, .resume tbody a):active { transform: scale(0.97); opacity: 0.7; }
 .txt { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 @media (hover: hover) { .btn:hover { background: var(--ice-line); } .txt:hover, .top a:hover { text-decoration-thickness: 3px; } }
 
@@ -77,11 +82,13 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .top .me { margin-right: auto; }
 .top a { min-height: 2.75rem; display: inline-flex; align-items: center; }
 .pick { display: flex; flex-wrap: wrap; gap: 0 var(--s4); padding: 0 var(--edge) var(--s3); }
-.pick a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.125rem; font-weight: 600; text-decoration-color: transparent; transition: text-decoration-color 160ms var(--ease); }
+.pick a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.125rem; font-weight: 600; text-decoration-color: transparent; }
 .pick a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
-.swap { display: none; }
+.swap, .peek { display: none; }
 @media (hover: hover) and (min-width: 60rem) {
-  .swap { display: block; }
+  .swap, .peek { display: block; }
+  .view .peek { position: absolute; inset: 0; opacity: 0; filter: brightness(0.6); transition: opacity 420ms var(--ease); }
+  .world:has([href$="#arctic"]:is(:hover, :focus-visible)) .peek { opacity: 1; }
   .swap img { position: absolute; inset: 0; opacity: 0; filter: brightness(0.6); transition: opacity 420ms var(--ease); }
   .hero:has([href="#yacht-dock"]:not(.btn):is(:hover, :focus-visible)) [data-for="yacht-dock"],
   .hero:has([href="#night-courier"]:is(:hover, :focus-visible)) [data-for="night-courier"],
@@ -89,6 +96,15 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   .hero:has([href="#aether-loop"]:is(:hover, :focus-visible)) [data-for="aether-loop"],
   .hero:has([href="#fruit-haven"]:is(:hover, :focus-visible)) [data-for="fruit-haven"] { opacity: 1; }
 }
+
+/* Sticky from just below the hero, so it arrives as the hero leaves. Zero height: it floats over the pictures. */
+.bar { position: sticky; top: 0; z-index: 2; height: 0; display: flex; justify-content: center; }
+.bar div { position: relative; top: max(0.75rem, env(safe-area-inset-top)); display: flex; height: 3rem; padding: 0 0.5rem; border-radius: 0.875rem; background: var(--glass); border: 1px solid var(--glass-edge); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+.bar a { display: inline-flex; align-items: center; padding: 0 0.75rem; font-weight: 600; letter-spacing: 0.005em; text-decoration: none; white-space: nowrap; }
+.bar a:focus-visible { outline-offset: -4px; border-radius: 0.5rem; }
+@media (hover: hover) { .bar a:hover { text-decoration: underline; } }
+@media (max-width: 24rem) { .bar a { padding: 0 0.5rem; font-size: 1rem; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .bar div { background: var(--night); border-color: var(--snow); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
 /* Fruit Haven keeps its own daylight */
 .shop { background: var(--linen); color: var(--leaf); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; position: relative; overflow: clip; padding-block: var(--s6); }
@@ -104,7 +120,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .resume :is(th, td) { padding: var(--s3) var(--s3) var(--s3) 0; vertical-align: baseline; border-bottom: 1px solid var(--ice-line); }
 .resume thead th { padding-block: var(--s1); font-weight: 500; color: var(--deep-soft); }
 .resume tbody th { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
-.resume tbody a { color: var(--hull); }
+.resume tbody a { display: inline-block; color: var(--hull); }
 .resume .note { margin-top: var(--s4); max-width: 52ch; color: var(--deep-soft); }
 
 @media (max-width: 48rem) {
@@ -125,12 +141,16 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 
 /* Each picture holds still while its section slides past, so the next world opens like a window */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+  .hero .view img { animation: settle 1200ms var(--ease-out) both; }
   @supports (animation-timeline: view()) {
     .world { view-timeline: --world block; }
     .view { height: 100svh; animation: hold linear both; animation-timeline: --world; }
     .hero .view { animation: none; }
   }
 }
+@keyframes settle { from { transform: scale(1.06); } }
 @keyframes hold { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-property: opacity, background-color !important; transition-duration: 200ms !important; }
+  :active { transform: none !important; }
+}

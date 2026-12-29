@@ -16,7 +16,7 @@
 <body>
 <a class="skip" href="#yacht-dock">Skip to the projects</a>
 
-<header class="hero world">
+<header class="hero world" id="top">
   <picture class="view"><source media="(max-aspect-ratio: 4/5)" srcset="/img/hole-m.webp"><img src="/img/hole.webp" alt="A black hole ringed with orange light, a scene from Aether Loop" width="1600" height="900" fetchpriority="high"></picture>
   <div class="swap" aria-hidden="true">
     <img data-for="yacht-dock" src="/img/yacht.webp" alt="" loading="lazy">
@@ -44,9 +44,16 @@
   </nav>
 </header>
 
+<nav class="bar" aria-label="Sections"><div>
+  <a href="#top">Hanzla Ali</a>
+  <a href="#yacht-dock">Projects</a>
+  <a href="#resume">Résumé</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
 <main>
   <section class="world" id="yacht-dock">
-    <picture class="view"><source media="(max-aspect-ratio: 4/5)" srcset="/img/yacht-m.webp"><img src="/img/yacht.webp" alt="Sunset over a pier and moored yachts in Yacht Dock" width="1600" height="900" loading="lazy"></picture>
+    <picture class="view"><source media="(max-aspect-ratio: 4/5)" srcset="/img/yacht-m.webp"><img src="/img/yacht.webp" alt="Sunset over a pier and moored yachts in Yacht Dock" width="1600" height="900" loading="lazy"><img class="peek" src="/img/arctic.webp" alt="" width="1440" height="810" loading="lazy"></picture>
     <div class="say">
       <h2 class="t-yacht">Yacht Dock</h2>
       <p class="lead">Sail at sunset, or drive an icebreaker through Arctic ice that stays broken.</p>
