@@ -22,8 +22,6 @@
   --leaf: oklch(33% 0.07 160);
   --scrim: oklch(12% 0.02 275 / 0.82);
   --scrim-0: oklch(12% 0.02 275 / 0);
-  --glass: oklch(14% 0.02 275 / 0.72);
-  --glass-edge: oklch(97% 0.008 235 / 0.16);
   --lift: oklch(25% 0.05 120 / 0.28);
   --font: "Reddit Sans", ui-sans-serif, system-ui, sans-serif;
   /* the five projects' own lettering, cut down to the letters of each name */
@@ -64,8 +62,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .acts { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
 .btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 var(--s3); border-radius: 0.5rem; background: var(--snow); color: var(--deep); font-weight: 700; text-decoration: none; transition: transform 160ms var(--ease), background-color 160ms var(--ease); }
 .btn:active { transform: scale(0.97); }
-:is(.txt, .top a, .bar a, .pick a, .resume tbody a) { transition: transform 100ms var(--ease-out), opacity 100ms var(--ease-out), text-decoration-color 160ms var(--ease); }
-:is(.txt, .top a, .bar a, .pick a, .resume tbody a):active { transform: scale(0.97); opacity: 0.7; }
+:is(.txt, .top a, .pick a, .resume tbody a) { transition: transform 100ms var(--ease-out), opacity 100ms var(--ease-out), text-decoration-color 160ms var(--ease); }
+:is(.txt, .top a, .pick a, .resume tbody a):active { transform: scale(0.97); opacity: 0.7; }
 .txt { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
 @media (hover: hover) { .btn:hover { background: var(--ice-line); } .txt:hover, .top a:hover { text-decoration-thickness: 3px; } }
 
@@ -96,15 +94,6 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   .hero:has([href="#aether-loop"]:is(:hover, :focus-visible)) [data-for="aether-loop"],
   .hero:has([href="#fruit-haven"]:is(:hover, :focus-visible)) [data-for="fruit-haven"] { opacity: 1; }
 }
-
-/* Sticky from just below the hero, so it arrives as the hero leaves. Zero height: it floats over the pictures. */
-.bar { position: sticky; top: 0; z-index: 2; height: 0; display: flex; justify-content: center; }
-.bar div { position: relative; top: max(0.75rem, env(safe-area-inset-top)); display: flex; height: 3rem; padding: 0 0.5rem; border-radius: 0.875rem; background: var(--glass); border: 1px solid var(--glass-edge); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
-.bar a { display: inline-flex; align-items: center; padding: 0 0.75rem; font-weight: 600; letter-spacing: 0.005em; text-decoration: none; white-space: nowrap; }
-.bar a:focus-visible { outline-offset: -4px; border-radius: 0.5rem; }
-@media (hover: hover) { .bar a:hover { text-decoration: underline; } }
-@media (max-width: 24rem) { .bar a { padding: 0 0.5rem; font-size: 1rem; } }
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .bar div { background: var(--night); border-color: var(--snow); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
 /* Fruit Haven keeps its own daylight */
 .shop { background: var(--linen); color: var(--leaf); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; position: relative; overflow: clip; padding-block: var(--s6); }
