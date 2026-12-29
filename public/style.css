@@ -1,0 +1,136 @@
+/* Hallmark · shape: five windows · genre: editorial · theme: custom · job: hire · idea: "each project is a whole world, and scrolling opens a window onto the next one" · vibe: "full-screen, playable, quiet chrome"
+ * paper: oklch(95% 0.014 235) · accent: oklch(47% 0.16 27) · display: Reddit Sans · body: Reddit Sans · hero: black hole edge to edge, words low left · nav: name and two links · footer: the icebreaker, one email button · imagery: the product · signature: naming a project in the hero swaps the world behind it
+ * axes: light/grotesk/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, copy cut to one lead and one detail per world */
+/* Hallmark · waive 37 · one text family, plus five name-only subsets · each project title keeps the lettering its own game or shop uses */
+@font-face { font-family: "Reddit Sans"; src: url("/fonts/reddit-sans.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "T Yacht"; src: url("/fonts/t-yacht.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "T Courier"; src: url("/fonts/t-courier.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "T Trench"; src: url("/fonts/t-trench.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "T Aether"; src: url("/fonts/t-aether.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "T Fruit"; src: url("/fonts/t-fruit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --night: oklch(14% 0.02 275);
+  --snow: oklch(97% 0.008 235);
+  --ice: oklch(95% 0.014 235);
+  --ice-line: oklch(82% 0.025 240);
+  --deep: oklch(25% 0.045 255);
+  --deep-soft: oklch(42% 0.04 250);
+  --hull: oklch(47% 0.16 27);
+  --linen: oklch(94% 0.03 88);
+  --leaf: oklch(33% 0.07 160);
+  --scrim: oklch(12% 0.02 275 / 0.82);
+  --scrim-0: oklch(12% 0.02 275 / 0);
+  --lift: oklch(25% 0.05 120 / 0.28);
+  --font: "Reddit Sans", ui-sans-serif, system-ui, sans-serif;
+  /* the five projects' own lettering, cut down to the letters of each name */
+  --f-yacht: "T Yacht", var(--font);
+  --f-courier: "T Courier", var(--font);
+  --f-trench: "T Trench", Georgia, serif;
+  --f-aether: "T Aether", Georgia, serif;
+  --f-fruit: "T Fruit", Georgia, serif;
+  --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: 7rem;
+  --edge: max(clamp(1.25rem, 5vw, 5rem), calc((100vw - 90rem) / 2));
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { background: var(--night); scrollbar-color: var(--deep-soft) var(--night); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--snow); font: 400 1.0625rem/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-weight: 700; line-height: 1; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--snow); color: var(--night); }
+.skip { position: absolute; left: var(--s2); top: var(--s2); z-index: 3; padding: var(--s1) var(--s2); background: var(--snow); color: var(--night); transform: translateY(-300%); }
+.skip:focus { transform: none; }
+
+/* A world: one project, edge to edge */
+.world { position: relative; min-height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
+.view, .swap { position: absolute; inset: 0; z-index: -2; }
+.view img, .swap img { width: 100%; height: 100%; object-fit: cover; }
+.world::before { content: ""; position: absolute; inset: 30% 0 0; z-index: -1; background: linear-gradient(to top, var(--scrim), var(--scrim-0)); }
+.say { padding: var(--s6) var(--edge) var(--s5); }
+.say h1 { font-size: clamp(2.75rem, 1.3rem + 5.4vw, 6rem); max-width: 13ch; }
+.say h2 { font-size: clamp(3rem, 1.4rem + 6vw, 6rem); }
+.lead { margin-top: var(--s3); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); line-height: 1.35; max-width: 30ch; font-weight: 500; text-wrap: pretty; }
+.how { margin-top: var(--s2); max-width: 52ch; text-wrap: pretty; }
+.acts { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 var(--s3); border-radius: 0.5rem; background: var(--snow); color: var(--deep); font-weight: 700; text-decoration: none; transition: transform 160ms var(--ease), background-color 160ms var(--ease); }
+.btn:active { transform: scale(0.97); }
+.txt { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+@media (hover: hover) { .btn:hover { background: var(--ice-line); } .txt:hover, .top a:hover { text-decoration-thickness: 3px; } }
+
+.t-yacht { font-family: var(--f-yacht); font-weight: 400; }
+.t-courier { font-family: var(--f-courier); font-weight: 400; }
+.t-trench { font-family: var(--f-trench); font-weight: 400; letter-spacing: 0; }
+.t-aether { font-family: var(--f-aether); font-weight: 400; letter-spacing: 0; }
+.t-fruit { font-family: var(--f-fruit); font-weight: 700; }
+
+/* Hero */
+.hero .say { padding-bottom: var(--s4); }
+@media (min-width: 60rem) { .hero .view img { width: 134%; max-width: none; } } /* moves the black hole clear of the words */
+.top { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--edge); font-weight: 600; }
+.top .me { margin-right: auto; }
+.top a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+.pick { display: flex; flex-wrap: wrap; gap: 0 var(--s4); padding: 0 var(--edge) var(--s3); }
+.pick a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.125rem; font-weight: 600; text-decoration-color: transparent; transition: text-decoration-color 160ms var(--ease); }
+.pick a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.swap { display: none; }
+@media (hover: hover) and (min-width: 60rem) {
+  .swap { display: block; }
+  .swap img { position: absolute; inset: 0; opacity: 0; filter: brightness(0.6); transition: opacity 420ms var(--ease); }
+  .hero:has([href="#yacht-dock"]:not(.btn):is(:hover, :focus-visible)) [data-for="yacht-dock"],
+  .hero:has([href="#night-courier"]:is(:hover, :focus-visible)) [data-for="night-courier"],
+  .hero:has([href="#trenchline"]:is(:hover, :focus-visible)) [data-for="trenchline"],
+  .hero:has([href="#aether-loop"]:is(:hover, :focus-visible)) [data-for="aether-loop"],
+  .hero:has([href="#fruit-haven"]:is(:hover, :focus-visible)) [data-for="fruit-haven"] { opacity: 1; }
+}
+
+/* Fruit Haven keeps its own daylight */
+.shop { background: var(--linen); color: var(--leaf); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; position: relative; overflow: clip; padding-block: var(--s6); }
+.shop .say { padding-block: 0; padding-right: var(--s4); }
+.shop .btn { background: var(--leaf); color: var(--linen); }
+.shop .desk { width: calc(100% - var(--edge) - 7vw); border-radius: 0.75rem; box-shadow: 0 1.5rem 4rem var(--lift); }
+.shop .phone { position: absolute; right: var(--edge); bottom: var(--s4); width: clamp(8rem, 12vw, 12rem); border-radius: 1.25rem; box-shadow: 0 1rem 3rem var(--lift); }
+
+/* Résumé table */
+.resume { background: var(--ice); color: var(--deep); padding: var(--s6) var(--edge); }
+.resume h2 { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem); max-width: 16ch; }
+.resume table { width: 100%; margin-top: var(--s5); border-collapse: collapse; text-align: left; }
+.resume :is(th, td) { padding: var(--s3) var(--s3) var(--s3) 0; vertical-align: baseline; border-bottom: 1px solid var(--ice-line); }
+.resume thead th { padding-block: var(--s1); font-weight: 500; color: var(--deep-soft); }
+.resume tbody th { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.resume tbody a { color: var(--hull); }
+.resume .note { margin-top: var(--s4); max-width: 52ch; color: var(--deep-soft); }
+
+@media (max-width: 48rem) {
+  .say { padding-bottom: var(--s4); }
+  .pick { gap: 0 var(--s3); }
+  .pick a { font-size: 1.0625rem; }
+  .shop { display: flow-root; padding-bottom: 0; }
+  .shop .say { padding: 0 var(--edge); }
+  .shop .desk { display: none; }
+  .shop .phone { position: static; width: min(76%, 20rem); margin: var(--s5) auto calc(var(--s5) * -1); }
+  .resume thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .resume :is(table, tbody, tr, tbody th, td) { display: block; }
+  .resume tr { padding-block: var(--s3); border-bottom: 1px solid var(--ice-line); }
+  .resume :is(tbody th, td) { padding: 0; border: 0; }
+  .resume td { margin-top: 0.25rem; }
+  .resume td:last-child { color: var(--deep-soft); }
+}
+
+/* Each picture holds still while its section slides past, so the next world opens like a window */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .world { view-timeline: --world block; }
+    .view { height: 100svh; animation: hold linear both; animation-timeline: --world; }
+    .hero .view { animation: none; }
+  }
+}
+@keyframes hold { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
