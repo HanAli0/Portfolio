@@ -1,10 +1,10 @@
 /* Hallmark · shape: five windows · genre: editorial · theme: custom · job: hire · idea: "each project is a whole world, and scrolling opens a window onto the next one" · vibe: "full-screen, playable, quiet chrome"
- * paper: oklch(95% 0.014 235) · accent: oklch(47% 0.16 27) · display: Reddit Sans · body: Reddit Sans · hero: black hole edge to edge, words low left · nav: name and two links · footer: the icebreaker, one email button · imagery: the product · signature: naming a project in the hero swaps the world behind it
+ * paper: oklch(95% 0.014 235) · accent: oklch(47% 0.16 27) · display: Reddit Sans · body: Reddit Sans · hero: black hole edge to edge, words low left · nav: name and two links · footer: the samurai sunset, one email button · imagery: the product · signature: naming a project in the hero swaps the world behind it
  * axes: light/grotesk/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, copy cut to one lead and one detail per world */
 /* Hallmark · waive 37 · one text family, plus five name-only subsets · each project title keeps the lettering its own game or shop uses */
 @font-face { font-family: "Reddit Sans"; src: url("/fonts/reddit-sans.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "T Yacht"; src: url("/fonts/t-yacht.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "T Yacht"; src: url("/fonts/t-yacht-2.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "T Courier"; src: url("/fonts/t-courier-2.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "T Trench"; src: url("/fonts/t-trench.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "T Aether"; src: url("/fonts/t-aether.woff2") format("woff2"); font-display: swap; }
@@ -54,6 +54,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .view, .swap { position: absolute; inset: 0; z-index: -2; }
 .view img, .swap img { width: 100%; height: 100%; object-fit: cover; }
 .world::before { content: ""; position: absolute; inset: 30% 0 0; z-index: -1; background: linear-gradient(to top, var(--scrim), var(--scrim-0)); }
+#contact::before { inset: 0; } /* the golden grass is bright, so the shade starts higher */
 .say { padding: var(--s6) var(--edge) var(--s5); }
 .say h1 { font-size: clamp(2.75rem, 1.3rem + 5.4vw, 6rem); max-width: 13ch; }
 .say h2 { font-size: clamp(3rem, 1.4rem + 6vw, 6rem); }
@@ -82,11 +83,9 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .pick { display: flex; flex-wrap: wrap; gap: 0 var(--s4); padding: 0 var(--edge) var(--s3); }
 .pick a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.125rem; font-weight: 600; text-decoration-color: transparent; }
 .pick a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
-.swap, .peek { display: none; }
+.swap { display: none; }
 @media (hover: hover) and (min-width: 60rem) {
-  .swap, .peek { display: block; }
-  .view .peek { position: absolute; inset: 0; opacity: 0; filter: brightness(0.6); transition: opacity 420ms var(--ease); }
-  .world:has([href$="#arctic"]:is(:hover, :focus-visible)) .peek { opacity: 1; }
+  .swap { display: block; }
   .swap img { position: absolute; inset: 0; opacity: 0; filter: brightness(0.6); transition: opacity 420ms var(--ease); }
   .swap [data-for="fruit-haven"] { object-position: top; }
   .hero:has([href="#yacht-dock"]:not(.btn):is(:hover, :focus-visible)) [data-for="yacht-dock"],
