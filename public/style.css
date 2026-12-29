@@ -5,7 +5,7 @@
 /* Hallmark · waive 37 · one text family, plus five name-only subsets · each project title keeps the lettering its own game or shop uses */
 @font-face { font-family: "Reddit Sans"; src: url("/fonts/reddit-sans.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 @font-face { font-family: "T Yacht"; src: url("/fonts/t-yacht.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "T Courier"; src: url("/fonts/t-courier.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "T Courier"; src: url("/fonts/t-courier-2.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "T Trench"; src: url("/fonts/t-trench.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "T Aether"; src: url("/fonts/t-aether.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "T Fruit"; src: url("/fonts/t-fruit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -68,7 +68,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 @media (hover: hover) { .btn:hover { background: var(--ice-line); } .txt:hover, .top a:hover { text-decoration-thickness: 3px; } }
 
 .t-yacht { font-family: var(--f-yacht); font-weight: 400; }
-.t-courier { font-family: var(--f-courier); font-weight: 400; }
+.t-courier { font-family: var(--f-courier); font-weight: 400; letter-spacing: 0; }
 .t-trench { font-family: var(--f-trench); font-weight: 400; letter-spacing: 0; }
 .t-aether { font-family: var(--f-aether); font-weight: 400; letter-spacing: 0; }
 .t-fruit { font-family: var(--f-fruit); font-weight: 700; }
@@ -88,6 +88,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   .view .peek { position: absolute; inset: 0; opacity: 0; filter: brightness(0.6); transition: opacity 420ms var(--ease); }
   .world:has([href$="#arctic"]:is(:hover, :focus-visible)) .peek { opacity: 1; }
   .swap img { position: absolute; inset: 0; opacity: 0; filter: brightness(0.6); transition: opacity 420ms var(--ease); }
+  .swap [data-for="fruit-haven"] { object-position: top; }
   .hero:has([href="#yacht-dock"]:not(.btn):is(:hover, :focus-visible)) [data-for="yacht-dock"],
   .hero:has([href="#night-courier"]:is(:hover, :focus-visible)) [data-for="night-courier"],
   .hero:has([href="#trenchline"]:is(:hover, :focus-visible)) [data-for="trenchline"],

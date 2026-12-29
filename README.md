@@ -12,8 +12,10 @@ Hanzla Ali's resume site. It shows every project full screen and links to each o
 
 `/yacht-dock`, `/night-courier`, `/trenchline`, `/aether-loop` and `/fruit-haven` go straight to each project.
 
+`public/card.jpg` is the picture shown when the link is shared. It is made from `tools/card.html`.
+
 Only `public/` goes online. `public/_headers` blocks scripts and files from other sites.
 
 ## Fonts
 
-Reddit Sans, Barlow, Overpass, Tinos and Fraunces are under the SIL Open Font License or Apache 2.0. The Trenchline lettering comes from that game.
+Reddit Sans, Barlow, Yellowtail, Tinos and Fraunces are under the SIL Open Font License or Apache 2.0. The Trenchline lettering comes from that game.
