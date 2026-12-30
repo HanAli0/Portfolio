@@ -21,7 +21,7 @@
       <a href="https://night-courier-game.pages.dev/"><b>Night Courier</b></a><br>3D delivery game
     </td>
     <td width="50%" valign="top">
-      <a href="https://trenchline-game.pages.dev/"><img src="public/img/trench-1600.webp" width="100%" alt="A shell bursting in no man’s land"></a><br>
+      <a href="https://trenchline-game.pages.dev/"><img src="public/img/church-1600.webp" width="100%" alt="Soldiers beside a ruined church, with an airship overhead"></a><br>
       <a href="https://trenchline-game.pages.dev/"><b>Trenchline</b></a><br>First-person shooter
     </td>
   </tr>
