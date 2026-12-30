@@ -69,7 +69,7 @@ footer.world { min-height: calc(var(--blend) + 100svh); padding-bottom: 0; }
 footer.world::before { inset: var(--blend) 0 0; --patch: linear-gradient(to top, #000 45%, transparent 95%); }
 main.hero { min-height: 100svh; padding-bottom: 0; } /* the not-found page is a single screen */
 main.hero::before { inset: 0; }
-#night-courier .view img { object-position: left; } /* keeps the neon sign whole */
+:is(#night-courier, #trenchline) .view img { object-position: left; } /* keeps the neon sign and the running soldier whole */
 .say { padding: var(--s6) var(--edge) var(--s5); }
 .say h1 { font-size: clamp(2.75rem, 1.3rem + 5.4vw, 6rem); max-width: 13ch; }
 .say h2 { font-size: clamp(3rem, 1.4rem + 6vw, 6rem); }
@@ -159,6 +159,7 @@ main.hero::before { inset: 0; }
   .say { padding: var(--s5) var(--edge) var(--s3); }
   .shop { padding-block: calc(var(--s4) + var(--blend)); }
   .shop .say { padding-block: 0; }
+  .world::before { background: linear-gradient(to right, var(--scrim), var(--scrim) 38%, var(--scrim-0) 76%); }
   #arctic .view img { width: 128%; max-width: none; object-position: left; }
   .say h1, .say h2, .say h2:not([class]) { font-size: 2.5rem; max-width: none; }
   .say .t-aether { font-size: 2rem; }
