@@ -92,7 +92,6 @@ main.hero::before { inset: 0; }
 
 /* Hero */
 .hero .say { padding-bottom: var(--s4); }
-@media (min-width: 60rem) { .hero .view img { width: 134%; max-width: none; } } /* moves the black hole clear of the words */
 .top { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--edge); font-weight: 600; }
 .top .me { margin-right: auto; }
 .top a { min-height: 2.75rem; display: inline-flex; align-items: center; }
@@ -160,11 +159,12 @@ main.hero::before { inset: 0; }
   .shop { padding-block: calc(var(--s4) + var(--blend)); }
   .shop .say { padding-block: 0; }
   .world::before { background: linear-gradient(to right, var(--scrim), var(--scrim) 38%, var(--scrim-0) 76%); }
+  #trenchline .view img { width: 100%; } /* has its own picture for this shape */
   #arctic .view img { width: 128%; max-width: none; object-position: left; }
   .say h1, .say h2, .say h2:not([class]) { font-size: 2.5rem; max-width: none; }
   .say .t-aether { font-size: 2rem; }
-  .say .lead { margin-top: var(--s1); font-size: 1.125rem; max-width: 38ch; }
-  .say .how { margin-top: var(--s1); font-size: 1rem; max-width: 44ch; }
+  .say .lead { margin-top: var(--s1); font-size: 1.125rem; max-width: min(38ch, 50vw); }
+  .say .how { margin-top: var(--s1); font-size: 1rem; max-width: min(44ch, 50vw); }
   .resume { padding-top: calc(var(--s4) + var(--blend)); }
   .resume h2 { font-size: 2rem; max-width: none; }
   .resume table { margin-top: var(--s2); }
@@ -172,6 +172,7 @@ main.hero::before { inset: 0; }
   .resume tbody th { font-size: 1.25rem; }
   .say .acts { margin-top: var(--s2); }
   .btn { min-height: 2.75rem; }
+  .say h1 { font-size: 2.25rem; max-width: 13ch; }
   .hero .say { padding-bottom: var(--s1); }
   .pick { padding-bottom: var(--s1); }
 }
