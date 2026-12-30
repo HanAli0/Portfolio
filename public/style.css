@@ -20,7 +20,7 @@
   --hull: oklch(47% 0.16 27);
   --linen: oklch(94% 0.03 88);
   --leaf: oklch(33% 0.07 160);
-  --scrim: oklch(12% 0.02 275 / 0.82);
+  --scrim: oklch(12% 0.02 275 / 0.86);
   --scrim-0: oklch(12% 0.02 275 / 0);
   --lift: oklch(25% 0.05 120 / 0.28);
   --font: "Reddit Sans", ui-sans-serif, system-ui, sans-serif;
@@ -32,8 +32,8 @@
   --f-fruit: "T Fruit", Georgia, serif;
   --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: 7rem;
   --edge: max(clamp(1.25rem, 5vw, 5rem), calc((100vw - 90rem) / 2), env(safe-area-inset-left), env(safe-area-inset-right));
-  --fade: linear-gradient(transparent, rgb(0 0 0 / 0.16) calc(var(--blend) * 0.25), rgb(0 0 0 / 0.5) calc(var(--blend) * 0.5), rgb(0 0 0 / 0.84) calc(var(--blend) * 0.75), #000 var(--blend)); /* a mask, only its alpha counts */
-  --blend: 22svh; /* how much of each section dissolves into the next */
+  --fade: linear-gradient(transparent, rgb(0 0 0 / 0.043) calc(var(--blend) * 0.125), rgb(0 0 0 / 0.156) calc(var(--blend) * 0.25), rgb(0 0 0 / 0.316) calc(var(--blend) * 0.375), rgb(0 0 0 / 0.5) calc(var(--blend) * 0.5), rgb(0 0 0 / 0.684) calc(var(--blend) * 0.625), rgb(0 0 0 / 0.844) calc(var(--blend) * 0.75), rgb(0 0 0 / 0.957) calc(var(--blend) * 0.875), #000 var(--blend)); /* a mask, only its alpha counts */
+  --blend: max(28svh, 9rem); /* how much of each section dissolves into the next */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -57,19 +57,23 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .world { --tail: calc(100lvh + var(--blend)); position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(var(--blend) + 100svh + var(--tail)); padding: var(--blend) 0 var(--tail); overflow: clip; isolation: isolate; }
 .view, .swap { position: absolute; inset: 0; z-index: -2; }
 .view img, .swap img { position: sticky; top: calc(-1 * var(--blend)); width: 100%; height: calc(100lvh + var(--blend)); object-fit: cover; -webkit-mask-image: var(--fade); mask-image: var(--fade); }
-.world::before { content: ""; position: absolute; inset: 0 0 100lvh; z-index: -1; background: linear-gradient(to top, var(--scrim-0) calc(var(--blend) * 0.4), var(--scrim) calc(var(--blend) + 16svh), var(--scrim-0) calc(var(--blend) + var(--shade, 80svh))); }
+/* The words sit on the shaded left, the subject of the picture on the clear right */
+.world::before { content: ""; position: absolute; inset: 0 0 100lvh; z-index: -1; background: linear-gradient(to right, var(--scrim), var(--scrim) 24%, var(--scrim-0) 68%); -webkit-mask-image: var(--patch); mask-image: var(--patch); --patch: linear-gradient(to top, transparent, #000 var(--blend), #000 calc(var(--blend) + 45svh), transparent calc(var(--blend) + 100svh)); }
+@media (min-aspect-ratio: 4/5) { :is(#aether-loop, #trenchline) .view img { width: 128%; max-width: none; object-position: left; } }
+@media (max-aspect-ratio: 4/5) { .world::before { background: var(--scrim); --patch: linear-gradient(to top, transparent, #000 var(--blend), #000 calc(var(--blend) + 30svh), transparent calc(var(--blend) + 72svh)); } }
 :is(main > section, footer) { scroll-margin-top: calc(-1 * var(--blend)); margin-top: calc(-1 * (100lvh + var(--blend))); }
 .hero { min-height: calc(100svh + var(--tail)); padding-top: 0; }
 .hero :is(.view, .swap) img { top: 0; height: 100lvh; -webkit-mask-image: none; mask-image: none; }
-.resume, footer { margin-top: calc(-1 * var(--blend)); }
+.resume, footer.world { margin-top: calc(-1 * var(--blend)); }
 footer.world { min-height: calc(var(--blend) + 100svh); padding-bottom: 0; }
-footer.world::before { inset: var(--blend) 0 0; background: linear-gradient(to top, var(--scrim) 20%, var(--scrim-0) 80%); }
+footer.world::before { inset: var(--blend) 0 0; --patch: linear-gradient(to top, #000 45%, transparent 95%); }
 main.hero { min-height: 100svh; padding-bottom: 0; } /* the not-found page is a single screen */
-main.hero::before { inset: 0; background: linear-gradient(to top, var(--scrim), var(--scrim-0) 74%); }
-@media (max-aspect-ratio: 4/5) { #night-courier .view img { object-position: left; } } /* keeps the neon sign whole */
+main.hero::before { inset: 0; }
+#night-courier .view img { object-position: left; } /* keeps the neon sign whole */
 .say { padding: var(--s6) var(--edge) var(--s5); }
 .say h1 { font-size: clamp(2.75rem, 1.3rem + 5.4vw, 6rem); max-width: 13ch; }
 .say h2 { font-size: clamp(3rem, 1.4rem + 6vw, 6rem); }
+.say h2:not([class]) { max-width: 11ch; }
 .lead { margin-top: var(--s3); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); line-height: 1.35; max-width: 30ch; font-weight: 500; text-wrap: pretty; }
 .how { margin-top: var(--s2); max-width: 52ch; text-wrap: pretty; }
 .acts { margin-top: var(--s4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
@@ -108,14 +112,17 @@ main.hero::before { inset: 0; background: linear-gradient(to top, var(--scrim), 
 }
 
 /* Fruit Haven keeps its own daylight */
-.shop { background: linear-gradient(transparent, var(--linen) var(--blend)); color: var(--leaf); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; position: relative; overflow: clip; padding-block: calc(var(--s6) + var(--blend)); }
+/* A plain section fades in the same way as a picture */
+:is(.shop, .resume) { position: relative; isolation: isolate; }
+:is(.shop, .resume)::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ground); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.shop { --ground: var(--linen); color: var(--leaf); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; overflow: clip; padding-block: calc(var(--s6) + var(--blend)); }
 .shop .say { padding-block: 0; padding-right: var(--s4); }
 .shop .btn { background: var(--leaf); color: var(--linen); }
 .shop .desk { width: calc(100% - var(--edge) - 7vw); border-radius: 0.75rem; box-shadow: 0 1.5rem 4rem var(--lift); }
 .shop .phone { position: absolute; right: var(--edge); bottom: calc(var(--s4) + var(--blend)); width: clamp(8rem, 12vw, 12rem); border-radius: 1.25rem; box-shadow: 0 1rem 3rem var(--lift); }
 
 /* Résumé table */
-.resume { position: relative; background: linear-gradient(transparent, var(--ice) var(--blend)); color: var(--deep); padding: calc(var(--s6) + var(--blend)) var(--edge); }
+.resume { --ground: var(--ice); color: var(--deep); padding: calc(var(--s6) + var(--blend)) var(--edge); }
 .resume h2 { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem); max-width: 16ch; }
 .resume table { width: 100%; margin-top: var(--s5); border-collapse: collapse; text-align: left; }
 .resume :is(th, td) { padding: var(--s3) var(--s3) var(--s3) 0; vertical-align: baseline; border-bottom: 1px solid var(--ice-line); }
@@ -149,14 +156,19 @@ main.hero::before { inset: 0; background: linear-gradient(to top, var(--scrim), 
 
 /* Phones on their side: everything fits on one short screen */
 @media (max-height: 32rem) and (orientation: landscape) {
-  .world { --shade: 115svh; }
   .say { padding: var(--s5) var(--edge) var(--s3); }
   .shop { padding-block: calc(var(--s4) + var(--blend)); }
   .shop .say { padding-block: 0; }
-  .say h1, .say h2 { font-size: 2.5rem; max-width: none; }
+  #arctic .view img { width: 128%; max-width: none; object-position: left; }
+  .say h1, .say h2, .say h2:not([class]) { font-size: 2.5rem; max-width: none; }
   .say .t-aether { font-size: 2rem; }
-  .say .lead { margin-top: var(--s1); font-size: 1.125rem; max-width: 60ch; }
-  .say .how { margin-top: var(--s1); font-size: 1rem; }
+  .say .lead { margin-top: var(--s1); font-size: 1.125rem; max-width: 38ch; }
+  .say .how { margin-top: var(--s1); font-size: 1rem; max-width: 44ch; }
+  .resume { padding-top: calc(var(--s4) + var(--blend)); }
+  .resume h2 { font-size: 2rem; max-width: none; }
+  .resume table { margin-top: var(--s2); }
+  .resume :is(th, td) { padding-block: 0.625rem; }
+  .resume tbody th { font-size: 1.25rem; }
   .say .acts { margin-top: var(--s2); }
   .btn { min-height: 2.75rem; }
   .hero .say { padding-bottom: var(--s1); }
