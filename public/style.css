@@ -1,5 +1,5 @@
 /* Hallmark · shape: five windows · genre: editorial · theme: custom · job: hire · idea: "each project is a whole world, and scrolling opens a window onto the next one" · vibe: "full-screen, playable, quiet chrome"
- * paper: oklch(95% 0.014 235) · accent: oklch(47% 0.16 27) · display: Reddit Sans · body: Reddit Sans · hero: black hole edge to edge, words low left · nav: name and two links · footer: the samurai sunset, one email button · imagery: the product · signature: naming a project in the hero swaps the world behind it
+ * paper: oklch(95% 0.014 235) · accent: oklch(47% 0.16 27) · display: Reddit Sans · body: Reddit Sans · hero: black hole edge to edge, words low left · nav: name and two links · footer: Earth from orbit, one email button · imagery: the product · signature: naming a project in the hero swaps the world behind it
  * axes: light/grotesk/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, copy cut to one lead and one detail per world */
 /* Hallmark · waive 37 · one text family, plus five name-only subsets · each project title keeps the lettering its own game or shop uses */
@@ -31,7 +31,9 @@
   --f-aether: "T Aether", var(--font);
   --f-fruit: "T Fruit", Georgia, serif;
   --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: 7rem;
-  --edge: max(clamp(1.25rem, 5vw, 5rem), calc((100vw - 90rem) / 2));
+  --edge: max(clamp(1.25rem, 5vw, 5rem), calc((100vw - 90rem) / 2), env(safe-area-inset-left), env(safe-area-inset-right));
+  --fade: linear-gradient(transparent, rgb(0 0 0 / 0.16) calc(var(--blend) * 0.25), rgb(0 0 0 / 0.5) calc(var(--blend) * 0.5), rgb(0 0 0 / 0.84) calc(var(--blend) * 0.75), #000 var(--blend)); /* a mask, only its alpha counts */
+  --blend: 22svh; /* how much of each section dissolves into the next */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -49,12 +51,21 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .skip { position: absolute; left: var(--s2); top: var(--s2); z-index: 3; padding: var(--s1) var(--s2); background: var(--snow); color: var(--night); transform: translateY(-300%); }
 .skip:focus { transform: none; }
 
-/* A world: one project, edge to edge */
-.world { position: relative; min-height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; }
+/* A world: one project, edge to edge. The picture is pinned with plain sticky positioning, so no script or
+   animation moves it. Under the words each world has a spare screen, --tail, and the next section slides up over it.
+   A picture is --blend taller than the screen with a faded top edge, and pins with that edge out of sight. */
+.world { --tail: calc(100lvh + var(--blend)); position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(var(--blend) + 100svh + var(--tail)); padding: var(--blend) 0 var(--tail); overflow: clip; isolation: isolate; }
 .view, .swap { position: absolute; inset: 0; z-index: -2; }
-.view img, .swap img { width: 100%; height: 100%; object-fit: cover; }
-.world::before { content: ""; position: absolute; inset: 30% 0 0; z-index: -1; background: linear-gradient(to top, var(--scrim), var(--scrim-0)); }
-#contact::before { inset: 48% 0 0; background: linear-gradient(to top, var(--scrim) 45%, var(--scrim-0)); } /* the grass is bright, the sun should stay bright */
+.view img, .swap img { position: sticky; top: calc(-1 * var(--blend)); width: 100%; height: calc(100lvh + var(--blend)); object-fit: cover; -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.world::before { content: ""; position: absolute; inset: 0 0 100lvh; z-index: -1; background: linear-gradient(to top, var(--scrim-0) calc(var(--blend) * 0.4), var(--scrim) calc(var(--blend) + 16svh), var(--scrim-0) calc(var(--blend) + var(--shade, 80svh))); }
+:is(main > section, footer) { scroll-margin-top: calc(-1 * var(--blend)); margin-top: calc(-1 * (100lvh + var(--blend))); }
+.hero { min-height: calc(100svh + var(--tail)); padding-top: 0; }
+.hero :is(.view, .swap) img { top: 0; height: 100lvh; -webkit-mask-image: none; mask-image: none; }
+.resume, footer { margin-top: calc(-1 * var(--blend)); }
+footer.world { min-height: calc(var(--blend) + 100svh); padding-bottom: 0; }
+footer.world::before { inset: var(--blend) 0 0; background: linear-gradient(to top, var(--scrim) 20%, var(--scrim-0) 80%); }
+main.hero { min-height: 100svh; padding-bottom: 0; } /* the not-found page is a single screen */
+main.hero::before { inset: 0; background: linear-gradient(to top, var(--scrim), var(--scrim-0) 74%); }
 @media (max-aspect-ratio: 4/5) { #night-courier .view img { object-position: left; } } /* keeps the neon sign whole */
 .say { padding: var(--s6) var(--edge) var(--s5); }
 .say h1 { font-size: clamp(2.75rem, 1.3rem + 5.4vw, 6rem); max-width: 13ch; }
@@ -86,8 +97,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .pick a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 .swap { display: none; }
 @media (hover: hover) and (min-width: 60rem) {
-  .swap { display: block; }
-  .swap img { position: absolute; inset: 0; opacity: 0; filter: brightness(0.6); transition: opacity 420ms var(--ease); }
+  .swap { display: grid; }
+  .swap img { grid-area: 1 / 1; opacity: 0; filter: brightness(0.6); transition: opacity 420ms var(--ease); }
   .swap [data-for="fruit-haven"] { object-position: top; }
   .hero:has([href="#yacht-dock"]:not(.btn):is(:hover, :focus-visible)) [data-for="yacht-dock"],
   .hero:has([href="#night-courier"]:is(:hover, :focus-visible)) [data-for="night-courier"],
@@ -97,14 +108,14 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 }
 
 /* Fruit Haven keeps its own daylight */
-.shop { background: var(--linen); color: var(--leaf); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; position: relative; overflow: clip; padding-block: var(--s6); }
+.shop { background: linear-gradient(transparent, var(--linen) var(--blend)); color: var(--leaf); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; position: relative; overflow: clip; padding-block: calc(var(--s6) + var(--blend)); }
 .shop .say { padding-block: 0; padding-right: var(--s4); }
 .shop .btn { background: var(--leaf); color: var(--linen); }
 .shop .desk { width: calc(100% - var(--edge) - 7vw); border-radius: 0.75rem; box-shadow: 0 1.5rem 4rem var(--lift); }
-.shop .phone { position: absolute; right: var(--edge); bottom: var(--s4); width: clamp(8rem, 12vw, 12rem); border-radius: 1.25rem; box-shadow: 0 1rem 3rem var(--lift); }
+.shop .phone { position: absolute; right: var(--edge); bottom: calc(var(--s4) + var(--blend)); width: clamp(8rem, 12vw, 12rem); border-radius: 1.25rem; box-shadow: 0 1rem 3rem var(--lift); }
 
 /* Résumé table */
-.resume { background: var(--ice); color: var(--deep); padding: var(--s6) var(--edge); }
+.resume { position: relative; background: linear-gradient(transparent, var(--ice) var(--blend)); color: var(--deep); padding: calc(var(--s6) + var(--blend)) var(--edge); }
 .resume h2 { font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem); max-width: 16ch; }
 .resume table { width: 100%; margin-top: var(--s5); border-collapse: collapse; text-align: left; }
 .resume :is(th, td) { padding: var(--s3) var(--s3) var(--s3) 0; vertical-align: baseline; border-bottom: 1px solid var(--ice-line); }
@@ -117,10 +128,10 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   .say { padding-bottom: var(--s4); }
   .pick { gap: 0 var(--s3); }
   .pick a { font-size: 1.0625rem; }
-  .shop { display: flow-root; padding-bottom: 0; }
+  .shop { display: flow-root; padding-bottom: var(--blend); }
   .shop .say { padding: 0 var(--edge); }
   .shop .desk { display: none; }
-  .shop .phone { position: static; width: min(76%, 20rem); margin: var(--s5) auto calc(var(--s5) * -1); }
+  .shop .phone { position: static; width: min(76%, 20rem); margin: var(--s5) auto; }
   .resume thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .resume :is(table, tbody, tr, tbody th, td) { display: block; }
   .resume tr { padding-block: var(--s3); border-bottom: 1px solid var(--ice-line); }
@@ -129,18 +140,25 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
   .resume td:last-child { color: var(--deep-soft); }
 }
 
-/* Each picture holds still while its section slides past, so the next world opens like a window */
-@media (prefers-reduced-motion: no-preference) {
-  .hero .view img { animation: settle 1200ms var(--ease-out) both; }
-  @supports (animation-timeline: view()) {
-    .world { view-timeline: --world block; }
-    .view { height: 100svh; animation: hold linear both; animation-timeline: --world; }
-    .hero .view { animation: none; }
-  }
-}
+@media (prefers-reduced-motion: no-preference) { .hero .view img { animation: settle 1200ms var(--ease-out) both; } }
 @keyframes settle { from { transform: scale(1.06); } }
-@keyframes hold { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-property: opacity, background-color !important; transition-duration: 200ms !important; }
   :active { transform: none !important; }
+}
+
+/* Phones on their side: everything fits on one short screen */
+@media (max-height: 32rem) and (orientation: landscape) {
+  .world { --shade: 115svh; }
+  .say { padding: var(--s5) var(--edge) var(--s3); }
+  .shop { padding-block: calc(var(--s4) + var(--blend)); }
+  .shop .say { padding-block: 0; }
+  .say h1, .say h2 { font-size: 2.5rem; max-width: none; }
+  .say .t-aether { font-size: 2rem; }
+  .say .lead { margin-top: var(--s1); font-size: 1.125rem; max-width: 60ch; }
+  .say .how { margin-top: var(--s1); font-size: 1rem; }
+  .say .acts { margin-top: var(--s2); }
+  .btn { min-height: 2.75rem; }
+  .hero .say { padding-bottom: var(--s1); }
+  .pick { padding-bottom: var(--s1); }
 }
