@@ -6,8 +6,8 @@
 @font-face { font-family: "Reddit Sans"; src: url("/fonts/reddit-sans.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 @font-face { font-family: "T Yacht"; src: url("/fonts/t-yacht-2.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "T Courier"; src: url("/fonts/t-courier-2.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "T Trench"; src: url("/fonts/t-trench.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "T Aether"; src: url("/fonts/t-aether.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "T Trench"; src: url("/fonts/t-trench-2.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "T Aether"; src: url("/fonts/t-aether-2.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "T Fruit"; src: url("/fonts/t-fruit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
@@ -27,8 +27,8 @@
   /* the five projects' own lettering, cut down to the letters of each name */
   --f-yacht: "T Yacht", var(--font);
   --f-courier: "T Courier", var(--font);
-  --f-trench: "T Trench", Georgia, serif;
-  --f-aether: "T Aether", Georgia, serif;
+  --f-trench: "T Trench", var(--font);
+  --f-aether: "T Aether", var(--font);
   --f-fruit: "T Fruit", Georgia, serif;
   --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: 7rem;
   --edge: max(clamp(1.25rem, 5vw, 5rem), calc((100vw - 90rem) / 2));
@@ -54,7 +54,6 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .view, .swap { position: absolute; inset: 0; z-index: -2; }
 .view img, .swap img { width: 100%; height: 100%; object-fit: cover; }
 .world::before { content: ""; position: absolute; inset: 30% 0 0; z-index: -1; background: linear-gradient(to top, var(--scrim), var(--scrim-0)); }
-#arctic::before { background: linear-gradient(to top, var(--scrim) 30%, var(--scrim-0)); } /* the snow is bright behind the title */
 #contact::before { inset: 48% 0 0; background: linear-gradient(to top, var(--scrim) 45%, var(--scrim-0)); } /* the grass is bright, the sun should stay bright */
 @media (max-aspect-ratio: 4/5) { #night-courier .view img { object-position: left; } } /* keeps the neon sign whole */
 .say { padding: var(--s6) var(--edge) var(--s5); }
@@ -72,8 +71,8 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 
 .t-yacht { font-family: var(--f-yacht); font-weight: 400; }
 .t-courier { font-family: var(--f-courier); font-weight: 400; letter-spacing: 0; }
-.t-trench { font-family: var(--f-trench); font-weight: 400; letter-spacing: 0; }
-.t-aether { font-family: var(--f-aether); font-weight: 400; letter-spacing: 0; }
+.t-trench { font-family: var(--f-trench); font-weight: 600; }
+.say .t-aether { font-family: var(--f-aether); font-weight: 400; letter-spacing: -0.035em; font-size: clamp(2.375rem, 1.2rem + 4.6vw, 4.75rem); } /* a very wide face, so a step smaller */
 .t-fruit { font-family: var(--f-fruit); font-weight: 700; }
 
 /* Hero */
