@@ -1,11 +1,14 @@
 <!doctype html><meta charset="utf-8"><title>Share card, 1200 x 630</title>
-<!-- Serve the repo root, open /tools/card.html at 1200 x 630 and save a screenshot as public/card-6.jpg -->
+<!-- Serve the repo root, open /tools/card.html at 1200 x 630 and save a screenshot as public/card-7.jpg -->
 <style>
 @font-face { font-family: "Reddit Sans"; src: url("../public/fonts/reddit-sans.woff2"); font-weight: 200 900; }
-body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: oklch(95% 0.014 235); color: oklch(25% 0.045 255); font-family: "Reddit Sans"; }
-img { display: block; width: 1200px; height: 440px; object-fit: cover; object-position: 50% 42%; }
-p { margin: 0; padding: 0 56px; height: 184px; display: flex; justify-content: space-between; align-items: baseline; line-height: 184px; font-size: 36px; }
-b { font-size: 84px; font-weight: 700; letter-spacing: -0.025em; }
+body { margin: 0; width: 1200px; height: 630px; overflow: hidden; position: relative; background: #000; color: oklch(97% 0.008 235); font-family: "Reddit Sans"; }
+img { position: absolute; width: 1500px; left: -190px; top: 215px; }
+/* more of the same stars, to fill the sky above */
+img + img { top: 0; clip-path: inset(0 0 calc(100% - 110px)); }
+img + img + img { top: -629px; transform: scaleY(-1); clip-path: inset(0 0 calc(100% - 106px)); }
+h1 { position: absolute; left: 60px; top: 40px; margin: 0; font-size: 124px; line-height: 1; font-weight: 700; letter-spacing: -0.035em; }
 </style>
-<img src="../public/img/dawn-2560.webp">
-<p><b>Hanzla Ali</b><span>Browser games and websites</span></p>
+<img src="../public/img/earth-2560.webp"><img src="../public/img/earth-2560.webp">
+<img src="../public/img/earth-2560.webp">
+<h1>Hanzla Ali<br>makes games<br>for the browser.</h1>

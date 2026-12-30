@@ -12,7 +12,7 @@ Hanzla Ali's resume site. It shows every project full screen and links to each o
 
 `/yacht-dock`, `/night-courier`, `/trenchline`, `/aether-loop` and `/fruit-haven` go straight to each project.
 
-`public/card-6.jpg` is the picture shown when the link is shared. It is made from `tools/card.html`.
+`public/card-7.jpg` is the picture shown when the link is shared. It is made from `tools/card.html`.
 
 Only `public/` goes online. `public/_headers` blocks scripts and files from other sites.
 
