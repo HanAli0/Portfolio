@@ -59,6 +59,7 @@ a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px
 .view img, .swap img { position: sticky; top: calc(-1 * var(--blend)); width: 100%; height: calc(100lvh + var(--blend)); object-fit: cover; -webkit-mask-image: var(--fade); mask-image: var(--fade); }
 /* The words sit on the shaded left, the subject of the picture on the clear right */
 .world::before { content: ""; position: absolute; inset: 0 0 100lvh; z-index: -1; background: linear-gradient(to right, var(--scrim), var(--scrim) 24%, var(--scrim-0) 68%); -webkit-mask-image: var(--patch); mask-image: var(--patch); --patch: linear-gradient(to top, transparent, #000 var(--blend), #000 calc(var(--blend) + 45svh), transparent calc(var(--blend) + 100svh)); }
+@media (min-aspect-ratio: 4/5) { #yacht-dock .view img { object-position: 78%; } } /* keeps the whole yacht in frame */
 @media (min-aspect-ratio: 4/5) { :is(#aether-loop, #trenchline) .view img { width: 128%; max-width: none; object-position: left; } }
 @media (max-aspect-ratio: 4/5) { .world::before { background: var(--scrim); --patch: linear-gradient(to top, transparent, #000 var(--blend), #000 calc(var(--blend) + 30svh), transparent calc(var(--blend) + 72svh)); } }
 :is(main > section, footer) { scroll-margin-top: calc(-1 * var(--blend)); margin-top: calc(-1 * (100lvh + var(--blend))); }
