@@ -1,5 +1,44 @@
 # Portfolio
 
+<a href="https://hanzla-ali.pages.dev/"><img src="public/card-7.jpg" width="100%" alt="Hanzla Ali makes games for the browser, above the curve of the Earth seen from space"></a>
+
+**[Open the live site](https://hanzla-ali.pages.dev/)** · [Email me](mailto:hanzlaali@gmail.com)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://yacht-dock.pages.dev/"><img src="public/img/dawn-1600.webp" width="100%" alt="A motor yacht moored at a lamplit pier under a pink sky"></a><br>
+      <a href="https://yacht-dock.pages.dev/"><b>Yacht Dock</b></a><br>3D sailing sim
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://yacht-dock.pages.dev/#arctic"><img src="public/img/arctic-1600.webp" width="100%" alt="A red icebreaker in pack ice below a green aurora"></a><br>
+      <a href="https://yacht-dock.pages.dev/#arctic"><b>The Arctic</b></a><br>Yacht Dock’s second world
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://night-courier-game.pages.dev/"><img src="public/img/courier-1600.webp" width="100%" alt="A red delivery bike on a wet street under a neon Night Courier sign"></a><br>
+      <a href="https://night-courier-game.pages.dev/"><b>Night Courier</b></a><br>3D delivery game
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://trenchline-game.pages.dev/"><img src="public/img/trench-1600.webp" width="100%" alt="A shell bursting in no man’s land"></a><br>
+      <a href="https://trenchline-game.pages.dev/"><b>Trenchline</b></a><br>First-person shooter
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://aether-loop.pages.dev/"><img src="public/img/slamps-1600.webp" width="100%" alt="A samurai facing a red gate among paper lanterns"></a><br>
+      <a href="https://aether-loop.pages.dev/"><b>Aether Loop</b></a><br>3D screensaver
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://fruit-haven.se20242897.workers.dev/"><img src="tools/readme-fruit.webp" width="100%" alt="Fruit Haven home page"></a><br>
+      <a href="https://fruit-haven.se20242897.workers.dev/"><b>Fruit Haven</b></a><br>Online shop with staff tools
+    </td>
+  </tr>
+</table>
+
+## How it works
+
 Hanzla Ali's resume site. It shows every project full screen and links to each one. Plain HTML and CSS, no build step.
 
     npx serve public
